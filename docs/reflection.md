@@ -22,3 +22,9 @@ HTTP test พิสูจน์ว่า server ตอบถูก แต่ไ�
 2. ตามเข้า `app.py` ว่าค่า RE ถูกคูณ `scale` ครั้งเดียวและส่งเข้าฟังก์ชันที่ถูกต้อง (`calculate_emitter` ไม่ใช่ `calculate_divider`)
 3. เรียก `calculate_emitter(...)` โดยตรงด้วยค่า SI ที่ตั้งใจ แล้วเทียบผลกับหน้าเว็บ ถ้าฟังก์ชันตรงถูกแต่หน้าเว็บไม่เปลี่ยน แปลว่าปัญหาอยู่ที่ form/route ไม่ใช่สมการ
 4. เขียนเทสต์ regression ที่เปลี่ยน RE เพียงตัวเดียวแล้ว assert ว่า IC และ VCE เปลี่ยนตามค่ามือ (มีอยู่แล้วใน `test_dc_bias.EmitterBiasTests.test_larger_re_lowers_ic` และ `test_web.ModeCalculateTests.test_larger_re_changes_the_result`)
+
+## 6. บทบาทของ AI กับสิ่งที่นักศึกษาตรวจเอง
+
+AI สร้าง/แก้โค้ดและเอกสารทั้งชุด: `dc_bias.py`, `app.py`, `spice_engine.py`, `spice_plots.py`, `templates/index.html`, `static/style.css`, ชุด `tests/` และ `docs/`
+นักศึกษาคำนวณค่าอ้างอิง A1–A5 ด้วยมือ แล้วเทียบกับผลที่เว็บแสดงและตรวจใน browser จริงตาม B1–B8 รวมกรณี error, กราฟจาก ngspice และ screenshot desktop/mobile
+นักศึกษาเป็นคนตัดสินใจ base ของ PR และตรวจชุดภาพที่นำไปวางใน Word เอง
